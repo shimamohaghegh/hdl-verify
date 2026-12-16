@@ -36,6 +36,11 @@ def test_report_str_contains_filenames():
 yosys_missing = shutil.which("yosys") is None
 requires_yosys = pytest.mark.skipif(yosys_missing, reason="yosys not installed")
 
+iverilog_missing = shutil.which("iverilog") is None
+requires_tools = pytest.mark.skipif(
+    yosys_missing or iverilog_missing, reason="yosys or iverilog not installed"
+)
+
 REF = "arithbench/adders/adder_4bit.v"
 BROKEN = "arithbench/adders/adder_4bit_broken.v"
 
@@ -74,3 +79,30 @@ def test_fingerprint_captures_file_hashes():
     assert report.fingerprint is not None
     assert report.fingerprint.reference_sha256 != ""
     assert report.fingerprint.candidate_sha256 != ""
+
+
+REF8 = "arithbench/adders/adder_8bit.v"
+SUBTLE = "arithbench/adders/adder_8bit_subtle_broken.v"
+
+
+@requires_tools
+def test_baseline_pass_on_identical_circuit():
+    """A circuit agrees with itself on every directed vector."""
+    report = verify(REF, REF)
+    assert report.baseline_verdict == "PASS"
+    assert report.baseline_vectors > 0
+
+
+@requires_tools
+def test_baseline_catches_obvious_bug():
+    """Ignoring carry_in is obvious, so even the simple baseline sees it."""
+    report = verify(REF, BROKEN)
+    assert report.baseline_verdict == "FAIL"
+
+
+@requires_tools
+def test_formal_catches_subtle_bug_that_baseline_misses():
+    """The verification gap: the simple testbench passes, the proof fails."""
+    report = verify(REF8, SUBTLE)
+    assert report.baseline_verdict == "PASS"
+    assert report.formal_verdict == "FAIL"

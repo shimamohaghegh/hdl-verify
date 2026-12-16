@@ -84,6 +84,7 @@ def run_experiment(
                     "reference": "(no match)",
                     "formal": "SKIP",
                     "fuzz": "SKIP",
+                    "baseline": "SKIP",
                     "overall": "SKIP",
                 }
             )
@@ -101,6 +102,7 @@ def run_experiment(
                 "reference": os.path.relpath(ref, arithbench_dir),
                 "formal": report.formal_verdict,
                 "fuzz": report.fuzz_verdict,
+                "baseline": report.baseline_verdict,
                 "overall": "PASS" if report.passed() else "FAIL",
             }
         )
@@ -110,7 +112,7 @@ def run_experiment(
 def _print_table(rows):
     if not rows:
         return
-    headers = ["candidate", "reference", "formal", "fuzz", "overall"]
+    headers = ["candidate", "reference", "formal", "fuzz", "baseline", "overall"]
     widths = {h: max(len(h), *(len(str(r[h])) for r in rows)) for h in headers}
     line = "  ".join(h.ljust(widths[h]) for h in headers)
     print(line)
@@ -125,6 +127,21 @@ def _print_table(rows):
         f"\nSummary: {passed}/{total} passed, {failed} failed "
         f"(pass rate {100*passed/total:.0f}%)"
     )
+
+    # The verification gap: what a simple testbench accepts vs. what is proven.
+    checked = [r for r in rows if r["formal"] != "SKIP"]
+    if checked:
+        n = len(checked)
+        tb_pass = sum(1 for r in checked if r["baseline"] == "PASS")
+        formal_pass = sum(1 for r in checked if r["formal"] == "PASS")
+        missed = sum(
+            1 for r in checked if r["baseline"] == "PASS" and r["formal"] == "FAIL"
+        )
+        print(
+            f"Testbench-only pass rate: {100*tb_pass/n:.0f}%  |  "
+            f"formally proven: {100*formal_pass/n:.0f}%  |  "
+            f"bugs missed by the testbench: {missed}"
+        )
 
 
 def build_parser() -> argparse.ArgumentParser:

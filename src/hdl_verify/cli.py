@@ -84,6 +84,8 @@ def main(argv=None) -> int:
             "formal": report.formal_verdict,
             "fuzz": report.fuzz_verdict,
             "fuzz_trials": report.fuzz_trials,
+            "baseline": report.baseline_verdict,
+            "baseline_vectors": report.baseline_vectors,
             "overall": "PASS" if report.passed() else "FAIL",
             "errors": report.errors,
         }

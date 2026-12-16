@@ -13,6 +13,9 @@ class VerificationReport:
     formal_verdict: str = "NOT_RUN"  # PASS / FAIL / TIMEOUT / NOT_RUN
     fuzz_verdict: str = "NOT_RUN"  # PASS / FAIL / NOT_RUN
     fuzz_trials: int = 0
+    # Testbench-only baseline: a few fixed vectors, like a hand-written test.
+    baseline_verdict: str = "NOT_RUN"  # PASS / FAIL / ERROR / NOT_RUN
+    baseline_vectors: int = 0
     errors: list = field(default_factory=list)
     timestamp: str = field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
@@ -33,6 +36,8 @@ class VerificationReport:
             f"  Candidate : {self.candidate}\n"
             f"  Formal    : {self.formal_verdict}\n"
             f"  Fuzz      : {self.fuzz_verdict} ({self.fuzz_trials} trials)\n"
+            f"  Baseline  : {self.baseline_verdict} "
+            f"({self.baseline_vectors} directed vectors)\n"
             f"  Overall   : {'PASS ✅' if self.passed() else 'FAIL ❌'}\n"
             f"  Timestamp : {self.timestamp}\n"
         )

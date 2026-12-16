@@ -6,7 +6,8 @@ A validation and reproducibility toolkit for AI-generated Hardware Description C
 
 - **Formal check** — mathematically proves two circuits are equivalent (Yosys + ABC). Working.
 - **Fuzz test** — throws random inputs at both circuits and compares outputs (Icarus Verilog). Working.
-- (On going) **Reproducibility fingerprint** — logs every tool version and prompt so results can be replayed.
+- **Testbench-only baseline** — a few fixed test vectors, like a hand-written testbench, so you can measure how many bugs a simple test would miss. Working.
+- **Reproducibility fingerprint** — logs every tool version, file hash and prompt so results can be replayed. Working.
 
 ## Quick Start
 

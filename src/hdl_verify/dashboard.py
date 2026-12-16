@@ -50,7 +50,7 @@ def build_html(rows: list[dict], title: str = "HDL-Verify Results") -> str:
         cells = []
         for h in headers:
             val = html.escape(str(r.get(h, "")))
-            if h in ("formal", "fuzz", "overall"):
+            if h in ("formal", "fuzz", "baseline", "overall"):
                 cells.append(f'<td class="v {_verdict_class(r.get(h,""))}">{val}</td>')
             else:
                 cells.append(f"<td>{val}</td>")

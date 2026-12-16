@@ -265,8 +265,14 @@ def _run_fuzz(
     candidate: str,
     trials: int = 10_000,
     timeout: int = 300,
+    mode: str = "fuzz",
 ):
-    """Fuzz-test two combinational designs against each other."""
+    """Simulate two combinational designs against each other.
+
+    mode="fuzz" applies `trials` random inputs.
+    mode="baseline" applies a small fixed set of directed vectors, like a
+    typical hand-written testbench. Returns (verdict, number_of_vectors).
+    """
     if not shutil.which("iverilog") or not shutil.which("vvp"):
         return "NOT_RUN", 0
 
@@ -297,7 +303,12 @@ def _run_fuzz(
         with open(cand_src, "w", encoding="utf-8") as fh:
             fh.write(cand_text)
 
-        tb = _build_fuzz_testbench(ref_mod, cand_mod_use, ref_in, ref_out, trials)
+        if mode == "baseline":
+            tb, trials = _build_baseline_testbench(
+                ref_mod, cand_mod_use, ref_in, ref_out
+            )
+        else:
+            tb = _build_fuzz_testbench(ref_mod, cand_mod_use, ref_in, ref_out, trials)
         tb_path = os.path.join(workdir, "tb.v")
         with open(tb_path, "w", encoding="utf-8") as fh:
             fh.write(tb)
@@ -381,6 +392,92 @@ endmodule
 
 
 # ---------------------------------------------------------------------------
+# Testbench-only baseline: a small fixed set of directed vectors
+# ---------------------------------------------------------------------------
+
+
+def _baseline_patterns(width: int) -> list:
+    """Eight classic test values for a signal of the given width (Verilog)."""
+    if width == 1:
+        return ["1'b0", "1'b1"] * 4
+    return [
+        f"{width}'d0",
+        f"{width}'d1",
+        f"{width}'d2",
+        f"{width}'d3",
+        f"{{{width}{{1'b1}}}}",  # all ones
+        f"{{1'b1, {{{width - 1}{{1'b0}}}}}}",  # only the top bit set
+        f"{{{width}{{2'b01}}}}",  # 0101... (truncated to width)
+        f"{{{width}{{2'b10}}}}",  # 1010... (truncated to width)
+    ]
+
+
+def _build_baseline_testbench(ref_mod, cand_mod, inputs, outputs):
+    """Build a testbench with a few directed vectors (zeros, ones, corners).
+
+    This imitates what a person typically writes by hand: a handful of
+    obvious test cases. Comparing its verdict with the formal verdict shows
+    how many wrong circuits an ordinary testbench would let through.
+    Returns (testbench_text, number_of_vectors).
+    """
+    n = len(inputs)
+    index_lists = []
+    for k in range(8):
+        index_lists.append(tuple((k + i) % 8 for i in range(n)))
+    for k in range(8):
+        index_lists.append(tuple((k + 2 * i) % 8 for i in range(n)))
+    for k in range(8):
+        index_lists.append(tuple([k] * n))
+    vectors = list(dict.fromkeys(index_lists))  # drop duplicates, keep order
+
+    decls, ref_conns, cand_conns = [], [], []
+    for name, width in inputs:
+        rng = f"[{width - 1}:0] " if width > 1 else ""
+        decls.append(f"  reg {rng}{name};")
+        ref_conns.append(f".{name}({name})")
+        cand_conns.append(f".{name}({name})")
+    for name, width in outputs:
+        rng = f"[{width - 1}:0] " if width > 1 else ""
+        decls.append(f"  wire {rng}ref_{name};")
+        decls.append(f"  wire {rng}cand_{name};")
+        ref_conns.append(f".{name}(ref_{name})")
+        cand_conns.append(f".{name}(cand_{name})")
+
+    compare = " || ".join(f"(ref_{n_} !== cand_{n_})" for n_, _ in outputs)
+    patterns = [_baseline_patterns(w) for _, w in inputs]
+
+    steps = []
+    for v, idxs in enumerate(vectors):
+        assigns = " ".join(
+            f"{inputs[i][0]} = {patterns[i][idx]};" for i, idx in enumerate(idxs)
+        )
+        steps.append(
+            f"    {assigns}\n"
+            f"    #1;\n"
+            f'    if ({compare}) begin $display("FUZZ_MISMATCH at vector {v}"); '
+            f"$finish; end\n"
+            f"    #1;"
+        )
+
+    tb = f"""// Auto-generated baseline testbench (HDL-Verify)
+`timescale 1ns/1ns
+module fuzz_tb;
+{chr(10).join(decls)}
+
+  {ref_mod} ref_dut ({", ".join(ref_conns)});
+  {cand_mod} cand_dut ({", ".join(cand_conns)});
+
+  initial begin
+{chr(10).join(steps)}
+    $display("FUZZ_OK");
+    $finish;
+  end
+endmodule
+"""
+    return tb, len(vectors)
+
+
+# ---------------------------------------------------------------------------
 # Tool versions (part of the reproducibility fingerprint)
 # ---------------------------------------------------------------------------
 
@@ -435,6 +532,9 @@ def verify(
 
     if shutil.which("iverilog"):
         report.fuzz_verdict, report.fuzz_trials = _run_fuzz(reference, candidate)
+        report.baseline_verdict, report.baseline_vectors = _run_fuzz(
+            reference, candidate, mode="baseline"
+        )
     else:
         report.fuzz_verdict = "NOT_RUN"
         report.errors.append("iverilog not found — install it to enable fuzz testing.")
