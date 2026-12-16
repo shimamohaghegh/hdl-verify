@@ -1,0 +1,6 @@
+candidate,reference,formal,fuzz,overall
+adder_4bit.v,adders/adder_4bit.v,PASS,PASS,PASS
+comparator_8bit.v,comparators/comparator_8bit.v,PASS,PASS,PASS
+div_8bit.v,dividers/div_8bit.v,PASS,PASS,PASS
+mult_4bit.v,multipliers/mult_4bit.v,PASS,PASS,PASS
+shift_left_8bit.v,logic/shift_left_8bit.v,PASS,PASS,PASS

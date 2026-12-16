@@ -1,0 +1,20 @@
+{
+  "candidate": "arithbench/adders/adder_4bit.v",
+  "candidate_sha256": "42f7a289bfa14addc350961ece2b93dfb6de01b61ccd9bbd2055179854494050",
+  "git_commit": "ba4f654d9d109bc2c8dc1d7d135d324a983e4bbe",
+  "model_name": "Qwen2.5-Coder-7B",
+  "platform_info": {
+    "machine": "x86_64",
+    "python": "3.13.13",
+    "release": "21.6.0",
+    "system": "Darwin"
+  },
+  "prompt": "Write a 4-bit ripple carry adder in Verilog",
+  "reference": "arithbench/adders/adder_4bit.v",
+  "reference_sha256": "42f7a289bfa14addc350961ece2b93dfb6de01b61ccd9bbd2055179854494050",
+  "timestamp": "2026-07-25T22:52:59.887347+00:00",
+  "tool_versions": {
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-322-ga4989d023-dirty)",
+    "yosys": "Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/local/osxcross/target/bin/x86_64-apple-darwin23.5-clang++ 18.1.8)"
+  }
+}

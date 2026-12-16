@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3 on ArithBench</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+          margin: 2rem; color: #1a1a2e; background: #f7f7fb; }
+  h1 { margin-bottom: 0.25rem; }
+  .sub { color: #666; margin-top: 0; font-size: 0.9rem; }
+  .cards { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+  .card { background: #fff; border-radius: 10px; padding: 1rem 1.5rem;
+           box-shadow: 0 1px 4px rgba(0,0,0,0.08); min-width: 90px; }
+  .card .n { font-size: 1.8rem; font-weight: 700; }
+  .card .l { font-size: 0.8rem; color: #666; text-transform: uppercase;
+              letter-spacing: 0.05em; }
+  .rate .n { color: #2563eb; }
+  table { border-collapse: collapse; width: 100%; background: #fff;
+           border-radius: 10px; overflow: hidden;
+           box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  th, td { text-align: left; padding: 0.6rem 0.9rem;
+            border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  th { background: #1a1a2e; color: #fff; font-weight: 600; }
+  td.v { font-weight: 700; text-align: center; }
+  .pass { color: #16a34a; }
+  .fail { color: #dc2626; }
+  .skip { color: #9ca3af; }
+  tr:hover td { background: #fafaff; }
+</style>
+</head>
+<body>
+  <h1>Qwen3 on ArithBench</h1>
+  <p class="sub">Generated 2026-09-29 12:32 — HDL-Verify</p>
+
+  <div class="cards">
+    <div class="card"><div class="n">5</div><div class="l">Total</div></div>
+    <div class="card"><div class="n pass">5</div><div class="l">Passed</div></div>
+    <div class="card"><div class="n fail">0</div><div class="l">Failed</div></div>
+    <div class="card"><div class="n skip">0</div><div class="l">Skipped</div></div>
+    <div class="card rate"><div class="n">100%</div><div class="l">Pass rate</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>candidate</th><th>reference</th><th>formal</th><th>fuzz</th><th>overall</th></tr></thead>
+    <tbody>
+      <tr><td>adder_4bit.v</td><td>adders/adder_4bit.v</td><td class="v pass">PASS</td><td class="v pass">PASS</td><td class="v pass">PASS</td></tr>
+<tr><td>comparator_8bit.v</td><td>comparators/comparator_8bit.v</td><td class="v pass">PASS</td><td class="v pass">PASS</td><td class="v pass">PASS</td></tr>
+<tr><td>div_8bit.v</td><td>dividers/div_8bit.v</td><td class="v pass">PASS</td><td class="v pass">PASS</td><td class="v pass">PASS</td></tr>
+<tr><td>mult_4bit.v</td><td>multipliers/mult_4bit.v</td><td class="v pass">PASS</td><td class="v pass">PASS</td><td class="v pass">PASS</td></tr>
+<tr><td>shift_left_8bit.v</td><td>logic/shift_left_8bit.v</td><td class="v pass">PASS</td><td class="v pass">PASS</td><td class="v pass">PASS</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
