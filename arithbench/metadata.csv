@@ -4,8 +4,8 @@ adders/adder_8bit.v,addition,8,standard textbook design,"a + b + carry_in = {car
 adders/adder_16bit.v,addition,16,standard textbook design,"a + b + carry_in = {carry_out, sum}",yes
 multipliers/mult_4bit.v,multiplication,4,standard textbook design,product = a * b,yes
 subtractors/sub_8bit.v,subtraction,8,standard textbook design,"diff = a - b, borrow_out on a<b",yes
-dividers/div_4bit.v,division,4,standard textbook design,"quotient = a / b, remainder = a % b; b=0 gives quotient=1111",yes
-dividers/div_8bit.v,division,8,standard textbook design,"quotient = a / b, remainder = a % b; b=0 gives quotient=FF",yes
+dividers/div_4bit.v,division,4,standard textbook design,"quotient = a / b, remainder = a % b; when b = 0: quotient = 4'hF and remainder = a",yes
+dividers/div_8bit.v,division,8,standard textbook design,"quotient = a / b, remainder = a % b; when b = 0: quotient = 8'hFF and remainder = a",yes
 comparators/comparator_8bit.v,comparison,8,standard textbook design,"eq=(a==b), gt=(a>b), lt=(a<b)",yes
 logic/bitwise_8bit.v,bitwise logic,8,standard textbook design,"and, or, xor of a and b; not of a",yes
 logic/shift_left_8bit.v,shift,8,standard textbook design,result = a << shift_amount,yes
@@ -17,15 +17,15 @@ adders/adder_64bit_structural.v,addition,64,structural from full adders,"a + b +
 adders/adder_128bit_structural.v,addition,128,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
 building_blocks/fulladder.v,addition,1,Harris & Harris textbook,"s = a^b^cin, cout = (a&b)|((a^b)&cin)",yes
 alu/alu_4op.v,arithmetic-logic unit,8,"Harris & Harris textbook (ALU, Table 5.1 style control encoding)",alu_control 00: a+b; 01: a-b; 10: a&b; 11: a|b,yes
-bcd/bcd_adder.v,binary-coded decimal addition,4,standard textbook design (BCD add with +6 correction),"sum of decimal digits a,b (0-9) plus cin as BCD digit and carry-out; if raw sum > 9 add 6 and set carry",yes
+bcd/bcd_adder.v,binary-coded decimal addition,4,standard textbook design (BCD add with +6 correction),"raw = a + b + cin (5 bits); if raw > 9 then sum = low 4 bits of (raw + 6) and cout = 1, else sum = raw[3:0] and cout = 0; defined for every 4-bit input, including a or b above 9",yes
 cla/cla_4bit.v,addition,4,standard textbook carry-lookahead design (Harris & Harris style),"a + b + carry_in = {carry_out, sum}",yes
 codes/binary_to_gray_8bit.v,code conversion,8,standard textbook design,gray = binary ^ (binary >> 1),yes
-codes/gray_to_binary_8bit.v,code conversion,8,standard textbook design,b[7]=g[7]; b[i]=b[i+1]^g[i],yes
+codes/gray_to_binary_8bit.v,code conversion,8,standard textbook design,binary[7] = gray[7]; binary[i] = binary[i+1] ^ gray[i] for i = 6 down to 0,yes
 decoders/decoder_2to4.v,decoding,2,standard textbook design,one-hot output: y = 1 << sel,yes
 decoders/decoder_3to8.v,decoding,3,standard textbook design,one-hot output: y = 1 << sel,yes
 encoders/encoder_4to2.v,encoding,4,standard textbook design,"one-hot input assumed: output is index of the set bit (0001->0, 0010->1, 0100->2, 1000->3); behaviour for non-one-hot input is unspecified",yes
 encoders/priority_encoder_4.v,priority encoding,4,"Logic Design notes (EEE-248/CNG-232), Ch.4 priority encoder","highest set index wins (D3->11, D2->10, D1->01, D0->00); v=0 when no input set, code is don't-care",yes
-encoders/priority_encoder_8.v,priority encoding,8,standard textbook design (higher index = higher priority),y = index of highest set bit; v = 1 if any bit set,yes
+encoders/priority_encoder_8.v,priority encoding,8,standard textbook design (higher index = higher priority),y = index of highest set bit of d (bit 7 is highest priority); v = 1 if any bit is set; when d = 0: y = 0 and v = 0,yes
 logic/ashift_right_8bit.v,arithmetic shift,8,standard textbook design,result = a >>> shift_amount; sign bit replicated (a is signed),yes
 logic/shift_right_8bit.v,shift,8,standard textbook design,result = a >> shift_amount (zero-filled),yes
 logic/parity_8bit.v,parity (XOR reduction),8,standard textbook design,parity = XOR of all 8 bits (1 if odd number of ones),yes
