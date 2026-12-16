@@ -2,17 +2,36 @@ filename,operation,bit_width,source,ground_truth,combinational
 adders/adder_4bit.v,addition,4,standard textbook design,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_8bit.v,addition,8,standard textbook design,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_16bit.v,addition,16,standard textbook design,"a + b + carry_in = {carry_out, sum}",yes
-multipliers/mult_4bit.v,multiplication,4,standard textbook design,"product = a * b",yes
+multipliers/mult_4bit.v,multiplication,4,standard textbook design,product = a * b,yes
 subtractors/sub_8bit.v,subtraction,8,standard textbook design,"diff = a - b, borrow_out on a<b",yes
 dividers/div_4bit.v,division,4,standard textbook design,"quotient = a / b, remainder = a % b; b=0 gives quotient=1111",yes
 dividers/div_8bit.v,division,8,standard textbook design,"quotient = a / b, remainder = a % b; b=0 gives quotient=FF",yes
 comparators/comparator_8bit.v,comparison,8,standard textbook design,"eq=(a==b), gt=(a>b), lt=(a<b)",yes
 logic/bitwise_8bit.v,bitwise logic,8,standard textbook design,"and, or, xor of a and b; not of a",yes
-logic/shift_left_8bit.v,shift,8,standard textbook design,"result = a << shift_amount",yes
+logic/shift_left_8bit.v,shift,8,standard textbook design,result = a << shift_amount,yes
 adders/adder_4bit_structural.v,addition,4,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_8bit_structural.v,addition,8,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_16bit_structural.v,addition,16,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_32bit_structural.v,addition,32,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_64bit_structural.v,addition,64,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
 adders/adder_128bit_structural.v,addition,128,structural from full adders,"a + b + carry_in = {carry_out, sum}",yes
-building_blocks/fulladder.v,addition,1,"Harris & Harris textbook","s = a^b^cin, cout = (a&b)|((a^b)&cin)",yes
+building_blocks/fulladder.v,addition,1,Harris & Harris textbook,"s = a^b^cin, cout = (a&b)|((a^b)&cin)",yes
+alu/alu_4op.v,arithmetic-logic unit,8,"Harris & Harris textbook (ALU, Table 5.1 style control encoding)",alu_control 00: a+b; 01: a-b; 10: a&b; 11: a|b,yes
+bcd/bcd_adder.v,binary-coded decimal addition,4,standard textbook design (BCD add with +6 correction),"sum of decimal digits a,b (0-9) plus cin as BCD digit and carry-out; if raw sum > 9 add 6 and set carry",yes
+cla/cla_4bit.v,addition,4,standard textbook carry-lookahead design (Harris & Harris style),"a + b + carry_in = {carry_out, sum}",yes
+codes/binary_to_gray_8bit.v,code conversion,8,standard textbook design,gray = binary ^ (binary >> 1),yes
+codes/gray_to_binary_8bit.v,code conversion,8,standard textbook design,b[7]=g[7]; b[i]=b[i+1]^g[i],yes
+decoders/decoder_2to4.v,decoding,2,standard textbook design,one-hot output: y = 1 << sel,yes
+decoders/decoder_3to8.v,decoding,3,standard textbook design,one-hot output: y = 1 << sel,yes
+encoders/encoder_4to2.v,encoding,4,standard textbook design,"one-hot input assumed: output is index of the set bit (0001->0, 0010->1, 0100->2, 1000->3); behaviour for non-one-hot input is unspecified",yes
+encoders/priority_encoder_4.v,priority encoding,4,"Logic Design notes (EEE-248/CNG-232), Ch.4 priority encoder","highest set index wins (D3->11, D2->10, D1->01, D0->00); v=0 when no input set, code is don't-care",yes
+encoders/priority_encoder_8.v,priority encoding,8,standard textbook design (higher index = higher priority),y = index of highest set bit; v = 1 if any bit set,yes
+logic/ashift_right_8bit.v,arithmetic shift,8,standard textbook design,result = a >>> shift_amount; sign bit replicated (a is signed),yes
+logic/shift_right_8bit.v,shift,8,standard textbook design,result = a >> shift_amount (zero-filled),yes
+logic/parity_8bit.v,parity (XOR reduction),8,standard textbook design,parity = XOR of all 8 bits (1 if odd number of ones),yes
+multipliers/mac_unit.v,multiply-accumulate,8,standard datapath building block (core of matrix multiply),result = a * b + c,yes
+multipliers/mult_8bit.v,multiplication,8,standard textbook design,product = a * b (unsigned),yes
+multipliers/signed_mult_8bit.v,multiplication (signed),8,standard textbook design,product = a * b treating a and b as signed two's complement,yes
+mux/mux_2to1_8bit.v,selection,8,standard textbook design,y = sel ? b : a,yes
+mux/mux_4to1_8bit.v,selection,8,standard textbook design,"sel picks one of a,b,c,d (00->a, 01->b, 10->c, 11->d)",yes
+signed/comparator_signed_8bit.v,comparison (signed),8,standard textbook design,"signed 8-bit: eq=(a==b), gt=(a>b), lt=(a<b)",yes
