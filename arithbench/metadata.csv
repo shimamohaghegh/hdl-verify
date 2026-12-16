@@ -35,3 +35,7 @@ multipliers/signed_mult_8bit.v,multiplication (signed),8,standard textbook desig
 mux/mux_2to1_8bit.v,selection,8,standard textbook design,y = sel ? b : a,yes
 mux/mux_4to1_8bit.v,selection,8,standard textbook design,"sel picks one of a,b,c,d (00->a, 01->b, 10->c, 11->d)",yes
 signed/comparator_signed_8bit.v,comparison (signed),8,standard textbook design,"signed 8-bit: eq=(a==b), gt=(a>b), lt=(a<b)",yes
+finite_field/gf16_mult.v,finite-field multiplication,4,"textbook polynomial-basis multiplier, p(x) = x^4 + x + 1","c = a * b mod p(x) in GF(2^4); bit i of a, b, c is the coefficient of x^i",yes
+finite_field/gf256_aes_mult.v,finite-field multiplication,8,"textbook polynomial-basis multiplier, AES polynomial p(x) = x^8 + x^4 + x^3 + x + 1","c = a * b mod p(x) in GF(2^8); bit i of a, b, c is the coefficient of x^i",yes
+finite_field/gf16_aop_mult.v,finite-field multiplication,4,"textbook polynomial-basis multiplier, all-one polynomial p(x) = x^4 + x^3 + x^2 + x + 1","c = a * b mod p(x) in GF(2^4); bit i of a, b, c is the coefficient of x^i",yes
+finite_field/gf1024_aop_mult.v,finite-field multiplication,10,"textbook polynomial-basis multiplier, all-one polynomial p(x) = x^10 + x^9 + ... + x + 1","c = a * b mod p(x) in GF(2^10); bit i of a, b, c is the coefficient of x^i",yes

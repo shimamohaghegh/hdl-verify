@@ -1,0 +1,13 @@
+candidate,reference,formal,fuzz,baseline,overall
+adder_32bit_structural.v,adders/adder_32bit_structural.v,PASS,PASS,PASS,PASS
+adder_4bit.v,adders/adder_4bit.v,PASS,PASS,PASS,PASS
+adder_4bit_structural.v,adders/adder_4bit_structural.v,PASS,PASS,PASS,PASS
+bcd_adder.v,bcd/bcd_adder.v,PASS,PASS,PASS,PASS
+cla_4bit.v,cla/cla_4bit.v,PASS,PASS,PASS,PASS
+comparator_8bit.v,comparators/comparator_8bit.v,PASS,PASS,PASS,PASS
+comparator_signed_8bit.v,signed/comparator_signed_8bit.v,PASS,PASS,PASS,PASS
+div_8bit.v,dividers/div_8bit.v,PASS,PASS,PASS,PASS
+gray_to_binary_8bit.v,codes/gray_to_binary_8bit.v,PASS,PASS,PASS,PASS
+mult_4bit.v,multipliers/mult_4bit.v,PASS,PASS,PASS,PASS
+priority_encoder_4.v,encoders/priority_encoder_4.v,PASS,PASS,PASS,PASS
+shift_left_8bit.v,logic/shift_left_8bit.v,PASS,PASS,PASS,PASS
