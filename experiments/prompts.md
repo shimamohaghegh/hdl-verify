@@ -614,3 +614,87 @@ module comparator_signed_8bit (
 
 Reply with only the complete Verilog module. No explanation, no testbench.
 ```
+
+## gf16_mult
+
+Save the answer as: `gf16_mult.v`
+
+```text
+Write a synthesizable, purely combinational Verilog-2001 module.
+
+Operation: finite-field multiplication (bit width 4)
+Behaviour: c = a * b mod p(x) in GF(2^4); bit i of a, b, c is the coefficient of x^i
+
+Use exactly this module name and port list:
+
+module gf16_mult (
+    input  [3:0] a,
+    input  [3:0] b,
+    output [3:0] c
+);
+
+Reply with only the complete Verilog module. No explanation, no testbench.
+```
+
+## gf256_aes_mult
+
+Save the answer as: `gf256_aes_mult.v`
+
+```text
+Write a synthesizable, purely combinational Verilog-2001 module.
+
+Operation: finite-field multiplication (bit width 8)
+Behaviour: c = a * b mod p(x) in GF(2^8); bit i of a, b, c is the coefficient of x^i
+
+Use exactly this module name and port list:
+
+module gf256_aes_mult (
+    input  [7:0] a,
+    input  [7:0] b,
+    output [7:0] c
+);
+
+Reply with only the complete Verilog module. No explanation, no testbench.
+```
+
+## gf16_aop_mult
+
+Save the answer as: `gf16_aop_mult.v`
+
+```text
+Write a synthesizable, purely combinational Verilog-2001 module.
+
+Operation: finite-field multiplication (bit width 4)
+Behaviour: c = a * b mod p(x) in GF(2^4); bit i of a, b, c is the coefficient of x^i
+
+Use exactly this module name and port list:
+
+module gf16_aop_mult (
+    input  [3:0] a,
+    input  [3:0] b,
+    output [3:0] c
+);
+
+Reply with only the complete Verilog module. No explanation, no testbench.
+```
+
+## gf1024_aop_mult
+
+Save the answer as: `gf1024_aop_mult.v`
+
+```text
+Write a synthesizable, purely combinational Verilog-2001 module.
+
+Operation: finite-field multiplication (bit width 10)
+Behaviour: c = a * b mod p(x) in GF(2^10); bit i of a, b, c is the coefficient of x^i
+
+Use exactly this module name and port list:
+
+module gf1024_aop_mult (
+    input  [9:0] a,
+    input  [9:0] b,
+    output [9:0] c
+);
+
+Reply with only the complete Verilog module. No explanation, no testbench.
+```
