@@ -1,0 +1,10 @@
+circuit,text_identical,code_identical,old_verdict,new_verdict,verdict_changed
+adder_4bit.v,no,no,PASS,PASS,no
+bcd_adder.v,no,no,PASS,PASS,no
+cla_4bit.v,no,no,PASS,PASS,no
+comparator_8bit.v,no,yes,PASS,PASS,no
+comparator_signed_8bit.v,no,no,PASS,PASS,no
+div_8bit.v,no,no,PASS,FAIL,yes
+gray_to_binary_8bit.v,no,no,PASS,PASS,no
+mult_4bit.v,no,yes,PASS,PASS,no
+shift_left_8bit.v,no,yes,PASS,PASS,no

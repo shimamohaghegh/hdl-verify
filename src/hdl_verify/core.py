@@ -260,12 +260,19 @@ def _parse_ports(path: str, module: str):
     return inputs, outputs
 
 
+def _one_line(text: str, limit: int = 300) -> str:
+    """Squeeze tool output into one short line for the report notes."""
+    joined = " | ".join(ln.strip() for ln in text.splitlines() if ln.strip())
+    return joined[:limit] + ("..." if len(joined) > limit else "")
+
+
 def _run_fuzz(
     reference: str,
     candidate: str,
     trials: int = 10_000,
     timeout: int = 300,
     mode: str = "fuzz",
+    errors: list | None = None,
 ):
     """Simulate two combinational designs against each other.
 
@@ -317,6 +324,11 @@ def _run_fuzz(
         compile_cmd = ["iverilog", "-o", exe, tb_path, ref_src, cand_src]
         c = subprocess.run(compile_cmd, capture_output=True, text=True, timeout=timeout)
         if c.returncode != 0:
+            if errors is not None:
+                errors.append(
+                    f"{mode} simulation could not compile the candidate "
+                    f"(iverilog): {_one_line(c.stderr or c.stdout)}"
+                )
             return "ERROR", 0
 
         r = subprocess.run(
@@ -328,10 +340,16 @@ def _run_fuzz(
             return "FAIL", trials
         if "FUZZ_OK" in out:
             return "PASS", trials
+        if errors is not None:
+            errors.append(f"{mode} simulation gave no result: {_one_line(out)}")
         return "ERROR", 0
     except subprocess.TimeoutExpired:
+        if errors is not None:
+            errors.append(f"{mode} simulation timed out after {timeout} seconds")
         return "ERROR", 0
-    except Exception:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
+        if errors is not None:
+            errors.append(f"{mode} simulation failed: {exc}")
         return "ERROR", 0
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
@@ -531,9 +549,11 @@ def verify(
         report.errors.append("yosys not found — install it to enable formal checking.")
 
     if shutil.which("iverilog"):
-        report.fuzz_verdict, report.fuzz_trials = _run_fuzz(reference, candidate)
+        report.fuzz_verdict, report.fuzz_trials = _run_fuzz(
+            reference, candidate, errors=report.errors
+        )
         report.baseline_verdict, report.baseline_vectors = _run_fuzz(
-            reference, candidate, mode="baseline"
+            reference, candidate, mode="baseline", errors=report.errors
         )
     else:
         report.fuzz_verdict = "NOT_RUN"
