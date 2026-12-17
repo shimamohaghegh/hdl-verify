@@ -623,7 +623,7 @@ Save the answer as: `gf16_mult.v`
 Write a synthesizable, purely combinational Verilog-2001 module.
 
 Operation: finite-field multiplication (bit width 4)
-Behaviour: c = a * b mod p(x) in GF(2^4); bit i of a, b, c is the coefficient of x^i
+Behaviour: c = a * b mod p(x) in GF(2^4), where p(x) = x^4 + x + 1; bit i of a, b, c is the coefficient of x^i
 
 Use exactly this module name and port list:
 
@@ -644,7 +644,7 @@ Save the answer as: `gf256_aes_mult.v`
 Write a synthesizable, purely combinational Verilog-2001 module.
 
 Operation: finite-field multiplication (bit width 8)
-Behaviour: c = a * b mod p(x) in GF(2^8); bit i of a, b, c is the coefficient of x^i
+Behaviour: c = a * b mod p(x) in GF(2^8), where p(x) = x^8 + x^4 + x^3 + x + 1; bit i of a, b, c is the coefficient of x^i
 
 Use exactly this module name and port list:
 
@@ -665,7 +665,7 @@ Save the answer as: `gf16_aop_mult.v`
 Write a synthesizable, purely combinational Verilog-2001 module.
 
 Operation: finite-field multiplication (bit width 4)
-Behaviour: c = a * b mod p(x) in GF(2^4); bit i of a, b, c is the coefficient of x^i
+Behaviour: c = a * b mod p(x) in GF(2^4), where p(x) = x^4 + x^3 + x^2 + x + 1; bit i of a, b, c is the coefficient of x^i
 
 Use exactly this module name and port list:
 
@@ -686,7 +686,7 @@ Save the answer as: `gf1024_aop_mult.v`
 Write a synthesizable, purely combinational Verilog-2001 module.
 
 Operation: finite-field multiplication (bit width 10)
-Behaviour: c = a * b mod p(x) in GF(2^10); bit i of a, b, c is the coefficient of x^i
+Behaviour: c = a * b mod p(x) in GF(2^10), where p(x) = x^10 + x^9 + x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1; bit i of a, b, c is the coefficient of x^i
 
 Use exactly this module name and port list:
 
