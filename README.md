@@ -14,7 +14,7 @@ A validation and reproducibility toolkit for AI-generated Hardware Description C
 Install from source (not yet on PyPI):
 
 ```bash
-git clone https://github.com/the-shima-m/hdl-verify.git
+git clone https://github.com/shimamohaghegh/hdl-verify.git
 cd hdl-verify
 pip install -e .
 ```
