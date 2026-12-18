@@ -6,6 +6,10 @@ cla_4bit.v,cla/cla_4bit.v,PASS,PASS,PASS,PASS
 comparator_8bit.v,comparators/comparator_8bit.v,PASS,PASS,PASS,PASS
 comparator_signed_8bit.v,signed/comparator_signed_8bit.v,PASS,PASS,PASS,PASS
 div_8bit.v,dividers/div_8bit.v,PASS,ERROR,ERROR,FAIL
+gf1024_aop_mult.v,finite_field/gf1024_aop_mult.v,TIMEOUT,PASS,PASS,FAIL
+gf16_aop_mult.v,finite_field/gf16_aop_mult.v,PASS,PASS,PASS,PASS
+gf16_mult.v,finite_field/gf16_mult.v,PASS,PASS,PASS,PASS
+gf256_aes_mult.v,finite_field/gf256_aes_mult.v,FAIL,FAIL,FAIL,FAIL
 gray_to_binary_8bit.v,codes/gray_to_binary_8bit.v,PASS,PASS,PASS,PASS
 mult_4bit.v,multipliers/mult_4bit.v,PASS,PASS,PASS,PASS
 shift_left_8bit.v,logic/shift_left_8bit.v,PASS,PASS,PASS,PASS

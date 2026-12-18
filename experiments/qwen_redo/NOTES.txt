@@ -1,1 +1,2 @@
 Redo run, 2026-12-16. Website chat. Model: Qwen3.7 Plus. New chat for every prompt.
+Finite-field circuits asked 2026-12-17. Website chat. Model: Qwen3.7 Plus. New chat for every prompt. Prompts name p(x). First attempts with the older prompt are in experiments/qwen_gf_prompt_v1.
